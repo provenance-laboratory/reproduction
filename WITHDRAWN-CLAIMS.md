@@ -18,6 +18,7 @@ Each file below carries a RECORDED reading bound to its digest, in an append-onl
 
 - `PRE-REGISTRATION-v18-CONFIRMATORY.md.superseded-draft-20260909T124904Z`
 - `PRE-REGISTRATION.md`  (anchored -- cannot be edited)
+- `package/PRE-REGISTRATION.md`  (anchored -- cannot be edited)
 
 **States the withdrawal itself:**
 
@@ -27,7 +28,9 @@ Each file below carries a RECORDED reading bound to its digest, in an append-onl
 - `REPRODUCTION-CALL.md`
 - `WITHDRAWN-DISPOSITIONS.json.superseded-flat-20260914T110818Z`
 - `capture_exposure.py`
+- `package/PRE-REGISTRATION-v18-CONFIRMATORY.md`
+- `package/REPRODUCTION-CALL.md`
 - `withdrawn_claims.py`
 
-163 text file(s) scanned; 11 read and recorded; 152 carry no phrasing this scan knows and rest on the scan alone. 2 carry the claim unmarked.
+258 text file(s) scanned; 14 read and recorded; 244 carry no phrasing this scan knows and rest on the scan alone. 3 carry the claim unmarked.
 

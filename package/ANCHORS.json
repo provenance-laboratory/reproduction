@@ -1,0 +1,572 @@
+{
+ "_readme": "The Bitcoin blocks our OpenTimestamps proofs attest to, with the merkle root each one really has. ots_verify.py grants ANCHORED only when a proof's computed root equals the root pinned here; a proof naming a block absent from this file is STRUCTURAL and is never authority.",
+ "sources": [
+  {
+   "name": "blockstream",
+   "api": "https://blockstream.info/api",
+   "software": "esplora"
+  },
+  {
+   "name": "mempool",
+   "api": "https://mempool.space/api",
+   "software": "esplora"
+  },
+  {
+   "name": "blockchain.info",
+   "api": "https://blockchain.info",
+   "software": "blockchain.info"
+  }
+ ],
+ "agreement_required": 2,
+ "fetched_utc": "2026-11-15T08:50:47Z",
+ "caveat": "\u26a0 A pin is an explorer's word on a date, not a node. It is recorded so a reader can recompute it against the chain, which is the only thing that settles it. Each block below names the operators that AGREED on its hash and merkle root; at least 2 must agree or nothing is pinned, and any disagreement is a refusal rather than a vote. Note the independence is partial and deliberately stated: blockstream and mempool are different operators running the same Esplora software, blockchain.info is a different codebase. Agreement across them is harder to forge than one API and is not the same thing as running your own node.",
+ "blocks": {
+  "964534": {
+   "hash": "00000000000000000000b194e093440a498b3b9bf4462bd1a606db131faa9bee",
+   "merkle_root": "018d69dc7bf4e2e8a45fdf3a89855b9b7e03027227aa14e596a91dcf320e09b9",
+   "timestamp": 1787981780,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964535": {
+   "hash": "000000000000000000001ab2506b8b810b0fd87ce88a11f0556670ae20a99ebc",
+   "merkle_root": "ef17461955701f9c1d296245df4ab22a71a7e3e0fd3ceeb7213de12958ba69c5",
+   "timestamp": 1787982051,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964549": {
+   "hash": "000000000000000000021b5a93058a1a36749e5b75d94869ffda22220b58c2c9",
+   "merkle_root": "e863c303c5b515da7544652b29648659c66ff2fa6ffad9fe82ccc975042eb439",
+   "timestamp": 1787995444,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964747": {
+   "hash": "0000000000000000000220167f0e83e8cf4955fde282d115c86a7f4915571854",
+   "merkle_root": "8a9766909969f175693a1fd85a7236e3be4d33a95cd4a0bcab3fff2e76e16857",
+   "timestamp": 1788103948,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964761": {
+   "hash": "00000000000000000001da2088b8cc564e17ccc96d30d6a90c160be86b4e2a6d",
+   "merkle_root": "23019c9499bd74096ae1d9c4015bc4f10176900d99cb805e7252011ed7415d37",
+   "timestamp": 1788110851,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964762": {
+   "hash": "000000000000000000006841d8610d869a87039d84bae1add0018919bc1a4c00",
+   "merkle_root": "ff5f6043b9883f8e8830856a16dc52783c66d1185d6ffebab5dbe3598f42c543",
+   "timestamp": 1788110997,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964775": {
+   "hash": "00000000000000000001b5aa0d31a32d97bd4785ab3ccb5d80d5b3c9c6a31b08",
+   "merkle_root": "ed2dd86c5b3c983d859139542aeced248e1f18ec030ccd550e36286a59f54f5e",
+   "timestamp": 1788118331,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964785": {
+   "hash": "00000000000000000000064bacd7e77b24ea2fb4b66051c3aeb664778122b415",
+   "merkle_root": "8aac2039e614e1557aab7264848c8b0cb1152970f2d5e7fa76170ccdfbf2a587",
+   "timestamp": 1788122967,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964789": {
+   "hash": "000000000000000000001eebe1e80e999bbb78cd2fdb715e577d3176f409628f",
+   "merkle_root": "b73d9657064cb4a9842e18ec1a007bc4702308730257cc378dd56ed3443ec0dd",
+   "timestamp": 1788125713,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964812": {
+   "hash": "00000000000000000000c4361aba268ea267f4082705582cd284eb9be7606c89",
+   "merkle_root": "9cd60bdc0fdc9ba7784f8a4705c22d11b82b081a41d69ff598729522834dbd4a",
+   "timestamp": 1788141604,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964815": {
+   "hash": "0000000000000000000154deae8e5cda60920f2aab75680ab4294220e3016078",
+   "merkle_root": "ac3592ef064ea4e4c7db187954f057550018a38dfa02afc7a2c3d33ad2955b76",
+   "timestamp": 1788144491,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964848": {
+   "hash": "000000000000000000023ba78f847eef713ce963f70a7be43e15295b01ed3f01",
+   "merkle_root": "5784c7dab006cedba2172ec6cce265b83b1f75c8a27a117f4b2df1165b151d9c",
+   "timestamp": 1788163811,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964856": {
+   "hash": "000000000000000000009e4d8c9f3f93b674810d2d988864aaa35a91bee4b14b",
+   "merkle_root": "a2c750b72ab68db7602962f230b1e8a236633d5cef8f132fed1547b3ac6aba9e",
+   "timestamp": 1788166826,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964878": {
+   "hash": "0000000000000000000170df33186c16ae5e46c7732c1d0242471c0f9157caee",
+   "merkle_root": "b9fef3d8dd2fc6b2945cb580525f25beaf5612b7b71e3a1b78799e22f353dce0",
+   "timestamp": 1788180792,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "964881": {
+   "hash": "00000000000000000001810c65e84e86093436237fcc577a6f0f6cf2543a7437",
+   "merkle_root": "45cb82a2d9677e318826afb6fd6f3a6be84b5cf94780ee1487b49097d5293579",
+   "timestamp": 1788183116,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "964920": {
+   "hash": "00000000000000000001a4e089022e0c8abef86966a8dc6d5e12b0609e8db9d0",
+   "merkle_root": "7f5a7092d6b342430276b08b492f1f18e8a6fa8ddb55a6245f0d93f6e70e13d3",
+   "timestamp": 1788201643,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964922": {
+   "hash": "00000000000000000000b66281f2ab9cf799641da528cd1df2f01303819eab44",
+   "merkle_root": "d876c661233b2de9d92f1dabebf9c1a677570711dbec02b1e5317502b2610fe6",
+   "timestamp": 1788202663,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "964923": {
+   "hash": "00000000000000000001c7408c1cc2f1a247742ea0afe1c8e7537fbaa9f07f97",
+   "merkle_root": "92687073de11e6fd31a71c3f6aa0c75aa60a0950dffa30b80ad91155425f4986",
+   "timestamp": 1788202908,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965140": {
+   "hash": "000000000000000000019fe168ffd57bfdf1a07de5597eaf00b48c72d0ce7b2a",
+   "merkle_root": "c836cd739ba5bddf491db621fcfe76154d6002cecfb10dd4a72eecd99e039ec6",
+   "timestamp": 1788335500,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965142": {
+   "hash": "0000000000000000000061dc55f20724fd8667e6a970a095550540b8a518db08",
+   "merkle_root": "df6e4b4f68795f65252340e42467d77e8e8c2a44e1e5a4ff40730848aca56eb6",
+   "timestamp": 1788336913,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965152": {
+   "hash": "00000000000000000000b43fec5cd7f8e67dbc0a7ecc35a4e3d811844da3ad01",
+   "merkle_root": "46e025634022f51ac766cc16d8be33c04068c0eb7e7a2f66930e022ca4185ece",
+   "timestamp": 1788344305,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965332": {
+   "hash": "000000000000000000021be6d4e1bc6baf3e89c3c5f585ca97ef07133b2f39e3",
+   "merkle_root": "c20da71633ebb813cd0f4f78f6059bab6b6b06912a2eb76cc48182acf66a9d35",
+   "timestamp": 1788446866,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965333": {
+   "hash": "00000000000000000001c151cd6666245a329e0dcab84321e7dc325bff92bef1",
+   "merkle_root": "3d4a2b7fe40ea918d1496985dce09db8395a9559f99c80b7be61b9c259b32266",
+   "timestamp": 1788446830,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965458": {
+   "hash": "0000000000000000000048ad704c9d3dfd251db75a2610c11dc79a678027a6a8",
+   "merkle_root": "f4cb09e6fc3350c3ddcf0b4d64d124d1504d94a8b148f92298cf0465fc1513c9",
+   "timestamp": 1788516596,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965750": {
+   "hash": "000000000000000000005ef0a226b3a9f958574f2d32de099f47676829eb1cba",
+   "merkle_root": "6dde0e9afe57f11f8b833e405d736ae64820acc04ef97d4bfeaffb3d089b949c",
+   "timestamp": 1788690802,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965753": {
+   "hash": "0000000000000000000090f4e648ae7c41aa82f1ed4e87ebfee25eff9e3839c0",
+   "merkle_root": "a0a8bb7589ecd091de601d52e66639b755285ad688f23b43bc161f8092937586",
+   "timestamp": 1788692598,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965767": {
+   "hash": "0000000000000000000227c5921b506cb7a02caac241e28ddb6fe1863b45a3d3",
+   "merkle_root": "1a000e0f8b386a3d7b9af7eea508041fc818776605e5be6e5eb3fa108ea5c750",
+   "timestamp": 1788698483,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965784": {
+   "hash": "00000000000000000000984bcb4de8cca51b750a62a6b8563e60d59a8c4b73d8",
+   "merkle_root": "5d65ae5e5a55e51cf1477df815f41cdc3486dfe25e33999361e582bdde0e9c2c",
+   "timestamp": 1788705094,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965818": {
+   "hash": "00000000000000000002340adb9950168dd19c3fe07220575c2094aa23d3bc77",
+   "merkle_root": "6e9b364e154b594ce72804c6be577f7fb7ae9bf49d941cb71fe9c8bb9d1b2ea8",
+   "timestamp": 1788719410,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965831": {
+   "hash": "000000000000000000017903a7e13032c60439afc11ce93edbe926b2abbc1790",
+   "merkle_root": "84f7aba8c1732f40a3b4a6fa6845d0f1e0272bf882760122ff257a23485a3b08",
+   "timestamp": 1788728323,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965832": {
+   "hash": "0000000000000000000164e1cafa9c4034bbfdc67ff55112d8faffe78a17e753",
+   "merkle_root": "fe0ed8292038251f49661bc2c2674520f23510114b49b7d0089caeb9d2c28855",
+   "timestamp": 1788728832,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965840": {
+   "hash": "00000000000000000001fe5abe3f2b0088c5ec9fa790ea481679b5c980e51457",
+   "merkle_root": "4a817365b47122ee011d2542c01e677c3dcca3abfa04f01715de02f38bdc7b84",
+   "timestamp": 1788733269,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965910": {
+   "hash": "00000000000000000000bbbdb28d2ff098642c6fde0a5fd84a707c92d146b146",
+   "merkle_root": "2a7d27ba92ece6f533426c684cc7ab0bbc57a51eed4dc2e332f921a71f3836ec",
+   "timestamp": 1788772786,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965912": {
+   "hash": "00000000000000000001ab02f7b66b8a44c3b416b3a13fe126bd4f0ce580311f",
+   "merkle_root": "4c456b1d277b5969250a57052ce30a0b70f4c41cd0659e8f780e4695e3fb2504",
+   "timestamp": 1788774086,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "965922": {
+   "hash": "0000000000000000000098157a5dcc9c87e661c877954295d547428a04f55f0f",
+   "merkle_root": "e67fe31925653d81ff315c29d2364a5023ebec76de0fc0a6ce347202b3a4edea",
+   "timestamp": 1788781602,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "966979": {
+   "hash": "00000000000000000000e6555c903b5ff30463667ed50555599c50d4eb690350",
+   "merkle_root": "d154bdb8cfe1926a12a668599b409bc32fde8cb301ff670b9077587dcc4b294c",
+   "timestamp": 1789398627,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "966981": {
+   "hash": "0000000000000000000090c998be1fe38562663b21193eee2befaa86e16233ff",
+   "merkle_root": "febf47418ab2295a9531814e72e716a74ad1cdf853d90cb064be963b75676db0",
+   "timestamp": 1789399822,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "967137": {
+   "hash": "000000000000000000014a5c7461aa3edf1aaba609938f4a4d0f696040a9f5a2",
+   "merkle_root": "fbbe69eb9f9f39133822c0be9eae5fd2c6b16f93c4cbab0d1de3efb508d669d7",
+   "timestamp": 1789484366,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "967140": {
+   "hash": "00000000000000000000707ad432680e2dbe0a9b41e3cd08f7d71b383836fd4c",
+   "merkle_root": "58b46a7bd1b5813a1b30644c25815d37b298a3532ba893c6e3dc93eab7999088",
+   "timestamp": 1789485763,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "967150": {
+   "hash": "00000000000000000001998f987d447c78e4ca82e379843e18d5c79699f21f27",
+   "merkle_root": "f099824f9d0fdece911e67d6380e08b6ffe2fe0b0952e398229f4b0cba5acbc6",
+   "timestamp": 1789488772,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "967531": {
+   "hash": "0000000000000000000111f15dcd5671d92531e8c63ec5550142fa18479886f5",
+   "merkle_root": "3abf092a1eafa76fde606ffffc5e62cf7c7fbcad944d1ec83eebed0aa38fe0dc",
+   "timestamp": 1789719998,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "967728": {
+   "hash": "00000000000000000000c64cf970d66077c5a0284854250b444b35b0b3f89cda",
+   "merkle_root": "57aff597b9004136ea9de160d284ba8cd1c59f8ac72aa400210c82a497c99d03",
+   "timestamp": 1789840049,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "967736": {
+   "hash": "0000000000000000000034a1769f37dc42d794eafd1672bb882f60dd7876ce43",
+   "merkle_root": "a27c668a4d320942f8cb3906efbfefefaedda9d760d5d52bdb74f7a7e0f1a0d4",
+   "timestamp": 1789846698,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "968668": {
+   "hash": "0000000000000000000188e7a3e1e9a25e7b7786555a2c367092b2274efc6098",
+   "merkle_root": "62e24a1b11ad70b4aedc31f2eca6d15eec594db333f747ed994b2faa008f8688",
+   "timestamp": 1790416238,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "968689": {
+   "hash": "00000000000000000000b695f1743c08a5405c6c464f7baa03c0efa0971519dd",
+   "merkle_root": "a78a98471004cbaadb5109722db134ac691eb9c9c8d504616626b33e74566c02",
+   "timestamp": 1790429810,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "968848": {
+   "hash": "0000000000000000000023479380bb225d0ef71f50f8660d099bbc3877b79d7d",
+   "merkle_root": "453eebd038135e3b5fa26754b4d850dc1a8b9520d28ca0d4990c38d6bbe4b202",
+   "timestamp": 1790518514,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "969166": {
+   "hash": "00000000000000000001b7864287be4cadbee3fd5cfe07acc8890318265d84a4",
+   "merkle_root": "13cb7c46534c94c5b5151e2a7c3f2e3ff3cefc5cdbf57ca59ea4699473314dbd",
+   "timestamp": 1790692158,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "969170": {
+   "hash": "00000000000000000000f04f1c68f9fa47a5ef4da8edbe5c42b148472e89f9de",
+   "merkle_root": "29d3d4864b9ff96bc99cbbf59e76b9257546c8fa77843363216b388d779d2db2",
+   "timestamp": 1790693320,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "970233": {
+   "hash": "000000000000000000003cf7f297d31723c475d49d308b012982c90e885b59d5",
+   "merkle_root": "22fdcf846a0d9f7503e50288098af5326cf451a38353a98a9577de1efd875f1c",
+   "timestamp": 1791320447,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "970234": {
+   "hash": "00000000000000000001bc0ec58c0559f8f8a1bd1b37b1127d8614b5cc11ee65",
+   "merkle_root": "660f2aafcba2ef023209d30f9bbd397c7b1e3541224d93f2f62dc7e0ecac89b2",
+   "timestamp": 1791320536,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "970258": {
+   "hash": "0000000000000000000000985cc39f87195a56985a6182b2bccc245c96c99c04",
+   "merkle_root": "e0b96e5f938904b8eeae1aed86ffdeea9278b1cd080be8b886a0fb796dbbd298",
+   "timestamp": 1791332208,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "970631": {
+   "hash": "00000000000000000002078dd23dc181934f0784008a400e1667c047825397fa",
+   "merkle_root": "d7cb36e2ce7889c6be524c52dc3f9a5966f153a656da066b405ce65881f2652d",
+   "timestamp": 1791550623,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "970639": {
+   "hash": "000000000000000000015f810d5d55c954c9bcd8064a632360db56d09b6d598a",
+   "merkle_root": "c8494c9b9dbc02ea333ad90d463337517e3e0666c7fcb28df9225e8bbe741ea3",
+   "timestamp": 1791553761,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "971101": {
+   "hash": "00000000000000000000e683c947cd1c1bf167bb81aa6f336afe3507531aaf73",
+   "merkle_root": "8e8e46de7269fffc046e7cb83a2e873106c7d7a01aa2895a2cf9f8eeb25d4d15",
+   "timestamp": 1791815071,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "971103": {
+   "hash": "000000000000000000014fa3973aaadac06e67b1ac3cfe048755fa3673200c6a",
+   "merkle_root": "e3bf9edd4f776153565f0583105612564f682271d8768599dff175432eab5a49",
+   "timestamp": 1791815303,
+   "sources": [
+    "blockchain.info",
+    "blockstream"
+   ]
+  },
+  "973704": {
+   "hash": "0000000000000000000089a1547088cf564a7ad6beaadedda75ee13481258aff",
+   "merkle_root": "20b8f880ac46717af861dc7024978d1889d6b53340b97b124f604f7e5e44e110",
+   "timestamp": 1793287344,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "975784": {
+   "hash": "00000000000000000000f6d4cc1b955b764bd166335eb8929a6df12c72c4b4a6",
+   "merkle_root": "22ac1ef0db0497bd62e8eb256b749191a1ea42240d9e5423ec5669c0ec7a90ec",
+   "timestamp": 1794654041,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "975825": {
+   "hash": "0000000000000000000040af8a0bcdbdba2c726b7ee55ce8aa60b52d17532b34",
+   "merkle_root": "b90ff179b838d64e3caa2577218c9fa4975fe1d6e5debe94985a207c0ae6cd49",
+   "timestamp": 1794679211,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "975830": {
+   "hash": "00000000000000000001a491ad6273f90d6e00dc84da6e4271dcfadefadc1579",
+   "merkle_root": "08a4cff36c63cc8f7f12e79dd7b2c4531ccbf74407c57141ade3e33a15fa24d4",
+   "timestamp": 1794682858,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  }
+ }
+}

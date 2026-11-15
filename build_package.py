@@ -35,8 +35,15 @@ CONTENTS = (
     ("REPRODUCTION-CALL.md", "what we are asking for and the two rules we bind ourselves with"),
     ("check_commitments.py",
      "the control that enforces them -- v3 §2 was prose and was broken the next day"),
-    ("test_controls.py",
-     "every attack rounds 4 and 5 used against these controls, as a suite -- run it"),
+    # ⛔ v30: THE SUITE NO LONGER SHIPS. `test_controls.py` attacks the SOURCE tree: its baselines
+    # need every pinned file, `runs/det-1/run.json` among them, and that file holds the target this
+    # package exists to withhold. So inside a target-free package the suite could not pass, by
+    # construction; and it and three of its imports (`attempts`, `build_review_packet`,
+    # `withdrawn_claims`) named twelve review-side files the package did not carry. None of it was
+    # seen: no package build completed after 31 August 2026, and from v18 to v28 this script
+    # crashed at import. The suite still runs here, on
+    # the source tree, as the gate below; it stays public in the repository; and the reproduction
+    # call has not at any point asked a reproducer to run it.
     ("check_signature.py",
      "who asserted the protocol documents. Nothing IMPORTS it, so the dependency closure "
      "below would never have pulled it in -- and an anchor answers WHEN, never WHO"),
@@ -178,6 +185,14 @@ def _with_dependencies(contents):
     for rel in sorted(have):
         if rel.endswith(".md") and (HERE / (rel + ".asc")).exists() and rel + ".asc" not in have:
             out.append((rel + ".asc", "its detached signature -- the anchor says WHEN, this WHO"))
+            # ⛔ v30: AND THE SIGNATURE'S OWN PROOF. `pin_anchors.py --add` pins every height any
+            # proof beside a file names, the signature's proof included, so a version whose
+            # signature anchored in a different block from its document left the package's
+            # ANCHORS.json holding a block no shipped proof named and no §2d committed, and
+            # `anchor_file_is_exact` refused inside the package.
+            if (HERE / (rel + ".asc.ots")).exists() and rel + ".asc.ots" not in have:
+                out.append((rel + ".asc.ots", "the proof over that signature, which ANCHORS.json "
+                                              "may pin a block for"))
     return tuple(out)
 
 
@@ -203,6 +218,26 @@ def _with_dependencies(contents):
 REFERENCE_RUN = "runs/det-1/run.json"
 
 
+def _governing_document(anchored):
+    """The one governing document, as a path, from the list `check_commitments.governing()` gives.
+
+    ⛔ TWO CALLERS READ THAT LIST AS A PATH. `governing()` returns a pair whose first member lists
+    every anchored, signed version as `(version, name, pinned)`, and `main()` below takes the
+    newest by sorting it.
+    `reference_run()` and `publication_preconditions()` called `.read_text()` on the list itself,
+    and the first of them runs at import. So the bytes v18 pinned (signed 14 September 2026) died
+    with an AttributeError before writing anything, and the published package stayed the
+    6 September one that says not to use it. Found on 14 November 2026 by running the documented
+    command; repaired under v29.
+
+    ⇒ `main()`'s GOVERNING is read through this too, so the three readers cannot name different
+    documents.
+    """
+    if not anchored:
+        return None
+    return HERE / sorted(anchored)[-1][1]
+
+
 def reference_run(strict=True):
     """The reference run, verified against the governing document's commitment. One definition.
 
@@ -217,7 +252,7 @@ def reference_run(strict=True):
     got = hashlib.sha256(raw).hexdigest()
     import check_commitments as _CC
     try:
-        found, _rej = _CC.governing(HERE)
+        found = _governing_document(_CC.governing(HERE)[0])
     except SystemExit:
         found = None
     pinned = None
@@ -336,7 +371,7 @@ def publication_preconditions(expected_included):
     # wrong" must be told everything that is wrong.
     import check_commitments as _CC
     try:
-        found, _rej = _CC.governing(HERE)
+        found = _governing_document(_CC.governing(HERE)[0])
     except SystemExit as _e:
         found = None
         fail.append("no protocol document governs: %s" % str(_e)[:200])
@@ -533,7 +568,7 @@ def main():
     if not _anchored:
         raise SystemExit(D + " no ANCHORED protocol document carries a digest table. A package "
                          "built against an unanchored draft has no protocol.")
-    GOVERNING = sorted(_anchored)[-1][1]
+    GOVERNING = _governing_document(_anchored).name
     GOVERNING_M4 = "PRE-REGISTRATION-v4-CONFIRMATORY.md"
     # ⛔ THIS UNPACKED FOUR FIELDS FROM A FIVE-FIELD REJECTION and died with "too many values to
     # unpack" the first time a legitimate PENDING successor existed -- so the next ordinary
@@ -773,8 +808,12 @@ def main():
     # declared there and v6 is still in force. That is reported by name rather than excused, and
     # `--publishing` refuses on it -- publishing a package whose own control refuses is exactly the
     # failure this block exists to prevent.
+    #
+    # {W} v30: the reproduction call has not named `test_controls.py` at any point (it asks for
+    # `sha256sum -c` and `train.py`), so the sentence above overstated it; and the suite no longer
+    # ships (see CONTENTS), so it leaves this list.
     _run_in_pkg = [r for r, _w in CONTENTS
-                   if r in ("test_controls.py", "check_signature.py", "corpus/verify_shipped.py",
+                   if r in ("check_signature.py", "corpus/verify_shipped.py",
                             "check_commitments.py")]
     _fail = []
     for _rel in _run_in_pkg:

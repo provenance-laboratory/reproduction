@@ -18,7 +18,7 @@
   }
  ],
  "agreement_required": 2,
- "fetched_utc": "2026-10-29T16:48:08Z",
+ "fetched_utc": "2026-11-15T08:50:47Z",
  "caveat": "\u26a0 A pin is an explorer's word on a date, not a node. It is recorded so a reader can recompute it against the chain, which is the only thing that settles it. Each block below names the operators that AGREED on its hash and merkle root; at least 2 must agree or nothing is pinned, and any disagreement is a refusal rather than a vote. Note the independence is partial and deliberately stated: blockstream and mempool are different operators running the same Esplora software, blockchain.info is a different codebase. Agreement across them is harder to forge than one API and is not the same thing as running your own node.",
  "blocks": {
   "964534": {
@@ -532,6 +532,36 @@
    "hash": "0000000000000000000089a1547088cf564a7ad6beaadedda75ee13481258aff",
    "merkle_root": "20b8f880ac46717af861dc7024978d1889d6b53340b97b124f604f7e5e44e110",
    "timestamp": 1793287344,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "975784": {
+   "hash": "00000000000000000000f6d4cc1b955b764bd166335eb8929a6df12c72c4b4a6",
+   "merkle_root": "22ac1ef0db0497bd62e8eb256b749191a1ea42240d9e5423ec5669c0ec7a90ec",
+   "timestamp": 1794654041,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "975825": {
+   "hash": "0000000000000000000040af8a0bcdbdba2c726b7ee55ce8aa60b52d17532b34",
+   "merkle_root": "b90ff179b838d64e3caa2577218c9fa4975fe1d6e5debe94985a207c0ae6cd49",
+   "timestamp": 1794679211,
+   "sources": [
+    "blockchain.info",
+    "blockstream",
+    "mempool"
+   ]
+  },
+  "975830": {
+   "hash": "00000000000000000001a491ad6273f90d6e00dc84da6e4271dcfadefadc1579",
+   "merkle_root": "08a4cff36c63cc8f7f12e79dd7b2c4531ccbf74407c57141ade3e33a15fa24d4",
+   "timestamp": 1794682858,
    "sources": [
     "blockchain.info",
     "blockstream",

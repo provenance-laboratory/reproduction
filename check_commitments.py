@@ -1016,6 +1016,28 @@ def anchor_file_is_self_invalidating(protocol, bad):
     return mine
 
 
+def _versions_absent_below(version):
+    """Versions below `version` that no protocol document in this folder declares.
+
+    Read from each document's own heading (`declared_version`), not from its filename. Empty in the
+    source tree, where every version from 1 up is present; in the package, the withheld ones.
+    """
+    present = set()
+    for f in HERE.glob("PRE-REGISTRATION*.md"):
+        try:
+            v = declared_version(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if v is not None:
+            present.add(v)
+    return sorted(set(range(1, version)) - present)
+
+
+# {path: (retiring document, [absent versions])} for each retirement compose() could not judge here.
+# main() accepts these only in the declared distribution, and refuses them anywhere else.
+UNCHECKED_RETIREMENTS = {}
+
+
 def compose(found):
     """The cumulative commitment table: every path any anchored version pins, highest version wins.
 
@@ -1038,6 +1060,7 @@ def compose(found):
     experiment is currently unpinned and this will say so.
     """
     table, whence, retired = {}, {}, {}
+    UNCHECKED_RETIREMENTS.clear()
     for version, name, pinned in sorted(found, key=lambda x: x[0]):
         for path, digest in pinned:
             table[path] = digest
@@ -1053,9 +1076,27 @@ def compose(found):
         _doc_text = (HERE / name).read_text(encoding="utf-8")
         for path in retires(_doc_text):
             if path not in table:
-                raise SystemExit(
-                    D + " %s RETIRES %r, which no lower anchored version pins. A retirement that "
-                    "removes nothing reads like an action and is not one." % (name, path))
+                # ⛔ v30: THIS REFUSED EVERY PACKAGE THE BUILD COULD MAKE. v10 retires ANCHORS.json,
+                # which only v8 and v9 pin, and the package withholds v8 and v9 because they quote
+                # the target. So inside the package the retirement removed nothing, and this
+                # refused an untampered package. Nothing saw it: no package build completed after
+                # v14 began withholding them, and from v18 to v28 the packager crashed at import.
+                #
+                # ⇒ Whether a retirement removed something can be judged only where every lower
+                # version is present. Where one is ABSENT FROM THIS FOLDER, it is recorded here and
+                # main() decides: accepted, and reported, only when the folder is the distribution
+                # the governing version declares, which withholds versions on purpose; refused,
+                # as before v30, anywhere else. No digest check is lost: a path no present version
+                # pins was not in this table, so retiring it removes nothing here either way. What
+                # is skipped is `_retirement_is_permitted`, which judges what a retirement removes.
+                _gap = _versions_absent_below(version)
+                if not _gap:
+                    raise SystemExit(
+                        D + " %s RETIRES %r, which no lower anchored version pins. A retirement "
+                        "that removes nothing reads like an action and is not one." % (name, path))
+                UNCHECKED_RETIREMENTS[path] = (name, _gap)
+                retired[path] = (version, name)
+                continue
             _why = _retirement_is_permitted(name, path, _doc_text)
             if _why:
                 raise SystemExit(D + " " + _why)
@@ -1486,6 +1527,12 @@ def main():
         print("  checked. A retirement is a declaration, not an omission:")
         for _k, (_v, _n) in sorted(_retired.items()):
             print("      %-28s retired by v%d" % (_k, _v))
+            if _k in UNCHECKED_RETIREMENTS:
+                _g = UNCHECKED_RETIREMENTS[_k][1]
+                print("      %-28s no version in this folder pins it; v%s %s not here, so whether"
+                      % ("", ", v".join(str(x) for x in _g), "is" if len(_g) == 1 else "are"))
+                print("      %-28s the retirement removed anything is checked where %s"
+                      % ("", "it is" if len(_g) == 1 else "they are"))
         print()
     if _inherited:
         print("  " + W + " %d path(s) are INHERITED from an older version because v%d does not"
@@ -1547,7 +1594,6 @@ def main():
               % (len(_subset), len(_absent)))
         print("  EXACTLY the complement -- not a file missing, and not a file hidden.")
         print()
-
     bad = []
     for rel, want in pinned:
         f = HERE / rel
@@ -1648,6 +1694,22 @@ def main():
         print("  re-fetch settle authority. No version can authenticate itself offline from a")
         print("  file its own anchoring rewrites.")
         print()
+    # ⛔ v30: a retirement compose() could not judge, because a lower version is absent from this
+    # folder, is an answer only for the declared distribution, which withholds versions on purpose.
+    # Anywhere else a missing version is a missing file, and the retirement is refused as before.
+    # It is checked HERE, after the per-file lines, so that a package missing an ordinary file is
+    # shown that file first rather than told only that the withheld versions are the problem.
+    if UNCHECKED_RETIREMENTS and not _is_distribution:
+        _p = sorted(UNCHECKED_RETIREMENTS)[0]
+        _n, _g = UNCHECKED_RETIREMENTS[_p]
+        _off = sorted(_absent ^ _complement) if _subset else []
+        raise SystemExit(
+            D + " %s RETIRES %r, which no lower anchored version present pins, and this folder is "
+            "not the distribution %s declares: v%s %s missing from it%s. A retirement that removes "
+            "nothing reads like an action and is not one."
+            % (_n, _p, PROTOCOL, ", v".join(str(x) for x in _g), "is" if len(_g) == 1 else "are",
+               (", and its absences differ from the declared subset at %s" % ", ".join(_off[:6]))
+               if _off else ""))
     if bad:
         print("  " + D + " %d COMMITTED FILE(S) NO LONGER MATCH the pins %s applies."
               % (len(bad), PROTOCOL))

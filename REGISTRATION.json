@@ -1,0 +1,6 @@
+{
+  "_what": "Filled in from REGISTRATION.template.json on 14 November 2026 for the first publishing build under v29. The address and the close date are the ones REPRODUCTION-CALL.md has published since 6 September 2026, 19:22 UTC (3029912); neither is new here.",
+  "report_to": "https://github.com/provenance-laboratory/reproduction/issues",
+  "window_closes_utc": "2026-12-07",
+  "_the_date_does_not_move": "The close date is fixed by v15 to v18 and restated by v29 section 2b. build_package.py --publishing refuses a date that differs from the governing document's."
+}

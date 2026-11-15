@@ -1,0 +1,104 @@
+==============================================================================
+  OPENTIMESTAMPS — presence, binding, and attestation, over a REQUIRED list
+==============================================================================
+
+  ANCHORED, CONFIRMED (in force) [965332, 965333]   3571 B  PRE-REGISTRATION-v10-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [965458]   2462 B  PRE-REGISTRATION-v11-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [965750, 965753]   2534 B  PRE-REGISTRATION-v12-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [965767, 965784]   3746 B  PRE-REGISTRATION-v13-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [965818]   1672 B  PRE-REGISTRATION-v14-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [965831, 965832]   2533 B  PRE-REGISTRATION-v15-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [965840]   1497 B  PRE-REGISTRATION-v16-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [965910, 965912]   2604 B  PRE-REGISTRATION-v17-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [966979, 966981]   2637 B  PRE-REGISTRATION-v18-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [966979, 966981]   2637 B  PRE-REGISTRATION-v19-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [964761, 964762]   2394 B  PRE-REGISTRATION-v2-CONFIRMATORY.md            version 2, retained as part of the record
+  ANCHORED, CONFIRMED (in force) [967137, 967140, 967150]   3711 B  PRE-REGISTRATION-v20-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [967728, 967736]   2742 B  PRE-REGISTRATION-v21-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [968668]   1636 B  PRE-REGISTRATION-v22-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [968689]   1567 B  PRE-REGISTRATION-v23-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [968848]   3781 B  PRE-REGISTRATION-v24-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [969166, 969170]   3641 B  PRE-REGISTRATION-v25-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [970233, 970234, 970258]   3676 B  PRE-REGISTRATION-v26-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [971101, 971103]   2743 B  PRE-REGISTRATION-v27-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [973704]   2497 B  PRE-REGISTRATION-v28-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [975784]   3781 B  PRE-REGISTRATION-v29-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [964761, 964762]   2254 B  PRE-REGISTRATION-v3-CONFIRMATORY.md            the protocol the study runs under
+  ANCHORED, PROVISIONAL (in force once a later version's section 2d names its blocks) [975825, 975830]   3708 B  PRE-REGISTRATION-v30-CONFIRMATORY.md           a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [964775]   2674 B  PRE-REGISTRATION-v4-CONFIRMATORY.md            measurement 4's admissibility, committed before any second-machine run exists
+  ANCHORED, CONFIRMED (in force) [964785, 964789]   2534 B  PRE-REGISTRATION-v5-CONFIRMATORY.md            the digest commitments, re-committed after v3 section 2 went unenforced for a day
+  ANCHORED, CONFIRMED (in force) [964812, 964815, 964848]   3849 B  PRE-REGISTRATION-v6-CONFIRMATORY.md            the instruments and gates, committed after round 4 showed only the inputs were
+  ANCHORED, CONFIRMED (in force) [964856]   2499 B  PRE-REGISTRATION-v7-CONFIRMATORY.md            v6 section 2b re-committed after repairing a control, which v6 said would cost a version
+  ANCHORED, CONFIRMED (in force) [964920, 964922, 964923]   3778 B  PRE-REGISTRATION-v8-CONFIRMATORY.md            proofs parsed rather than substring-matched, and signatures for WHO
+  ANCHORED, CONFIRMED (in force) [965140, 965142, 965152]   3640 B  PRE-REGISTRATION-v9-CONFIRMATORY.md            a protocol document -- undescribed here, still required
+  ANCHORED, CONFIRMED (in force) [964534, 964535, 964549]   3641 B  PRE-REGISTRATION.md                            version 1, retained as the pilot protocol
+  ANCHORED, CONFIRMED (in force) [964747]   1462 B  corpus/MANIFEST.json                           pinned by the governing version AND independently anchored
+  ANCHORED, CONFIRMED (in force) [965922]   2569 B  exposure/exposure-2026-09-07.json              pinned by the governing version AND independently anchored
+  ANCHORED, CONFIRMED (in force) [965750, 965753]   2499 B  PRE-REGISTRATION-v12-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [965767, 965784]   3676 B  PRE-REGISTRATION-v13-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [965818]   1602 B  PRE-REGISTRATION-v14-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [965831, 965832]   2638 B  PRE-REGISTRATION-v15-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [965840]   1462 B  PRE-REGISTRATION-v16-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [965910, 965912]   2639 B  PRE-REGISTRATION-v17-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [966979, 966981]   2532 B  PRE-REGISTRATION-v18-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [966979, 966981]   2637 B  PRE-REGISTRATION-v19-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [967137, 967140, 967150]   3641 B  PRE-REGISTRATION-v20-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [967728, 967736]   2742 B  PRE-REGISTRATION-v21-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [968668]   1741 B  PRE-REGISTRATION-v22-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [968689]   1462 B  PRE-REGISTRATION-v23-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [968848]   3746 B  PRE-REGISTRATION-v24-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [969166, 969170]   3571 B  PRE-REGISTRATION-v25-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [970233, 970234, 970258]   3676 B  PRE-REGISTRATION-v26-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [971101, 971103]   2603 B  PRE-REGISTRATION-v27-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [973704]   2637 B  PRE-REGISTRATION-v28-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, CONFIRMED (in force) [975784]   3746 B  PRE-REGISTRATION-v29-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+  ANCHORED, PROVISIONAL (in force once a later version's section 2d names its blocks) [975825, 975830]   3603 B  PRE-REGISTRATION-v30-CONFIRMATORY.md.asc       a detached signature whose own proof exists -- it says WHO, and its proof says by when it said it
+
+  (superseded, binds historical bytes)  corpus\MANIFEST.json.ots.superseded-814acd24
+  (superseded, binds historical bytes)  corpus\MANIFEST.json.ots.superseded-metadata-only
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v11-CONFIRMATORY.md.ots.superseded-drafting-20260904T152218Z
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v2-CONFIRMATORY.md.ots.superseded-unbound-2254
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v3-CONFIRMATORY.md.ots.superseded-unbound-2254
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v4-CONFIRMATORY.md.ots.superseded-os-claim
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v4-CONFIRMATORY.md.ots.superseded-os-recorded-only
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v6-CONFIRMATORY.md.ots.superseded-pre-transitional-fix
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-10c52499
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-17d532ad
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-20260831T172200Z
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-2a1b92d6
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-31fa6a8b
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-381bd82d
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-b017fb3e
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-drafting-e4854ad8
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v8-CONFIRMATORY.md.ots.superseded-pre-demotion-fix-1ddf428b
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v9-CONFIRMATORY.md.ots.superseded-drafting-20260901T091301Z
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v9-CONFIRMATORY.md.ots.superseded-drafting-20260901T091326Z
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v9-CONFIRMATORY.md.ots.superseded-drafting-20260901T123248Z
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v9-CONFIRMATORY.md.ots.superseded-drafting-20260901T185805Z
+  (superseded, binds historical bytes)  PRE-REGISTRATION-v9-CONFIRMATORY.md.ots.superseded-drafting-20260902T073718Z
+
+  ⚠ 14 proof(s) present but not in the required list:
+      package.incomplete\corpus\MANIFEST.json.ots
+      package.incomplete\PRE-REGISTRATION-v10-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v11-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v12-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v13-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v14-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v2-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v3-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v4-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v6-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION-v7-CONFIRMATORY.md.ots
+      package.incomplete\PRE-REGISTRATION.md.ots
+      WITHDRAWN-DISPOSITIONS.head-0a5e5b167ef49d29.ots
+      WITHDRAWN-DISPOSITIONS.head.ots
+  An unlisted proof is not a failure, but it is not evidence for anything either.
+
+  every required document exists, its proof binds its current bytes, and each proof
+  carries a Bitcoin attestation tag
+
+  ⚠ Tag presence is NOT full verification. Confirming the attestation path to a
+  block requires an OpenTimestamps verifier against a node or calendar -- a network
+  step, listed in PUBLICATION-CHECKLIST.md and deliberately not done here.
+==============================================================================
+

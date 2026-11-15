@@ -2054,6 +2054,81 @@ def _shape_fixtures():
                 bool(_CC._retirement_is_permitted("v10", "train.py", _with)), True))
     out.append(("retires() reads the declaration", sorted(_CC.retires(_with)), ["ANCHORS.json"]))
 
+    # ⛔ v30: compose() refused a retirement of a path no present version pins, and the package
+    # withholds v8 and v9, the only versions pinning ANCHORS.json, which v10 retires. So it refused
+    # every package the build could make, unseen while no package build completed (v14-v28).
+    # ⇒ compose() now RECORDS such a retirement where a lower version is absent from the folder, and
+    # check_commitments' main() accepts the record only in the declared distribution. With every
+    # lower version present it still refuses, and that is the half that matters. The cases below are
+    # the plausible wrong rules: reading the anchored list instead of the folder, reading filenames
+    # instead of headings, counting a version above the retiring one, and accepting the record
+    # outside the distribution.
+    _rw = pathlib.Path(tempfile.mkdtemp(prefix="rt-"))
+    _save_here = _CC.HERE
+    _N = {1: "PRE-REGISTRATION.md", 2: "PRE-REGISTRATION-v2-CONFIRMATORY.md",
+          3: "PRE-REGISTRATION-v3-CONFIRMATORY.md", 4: "PRE-REGISTRATION-v4-CONFIRMATORY.md"}
+
+    def _recorded(fs):
+        """What compose() recorded for x.py, or "refused" -- a refusal must not crash the suite."""
+        try:
+            _CC.compose(fs)
+        except SystemExit:
+            return "refused"
+        return _CC.UNCHECKED_RETIREMENTS.get("x.py")
+
+    def _tree(docs, retiring):
+        """Write {file version: heading version} into the fixture folder; `retiring` retires x.py."""
+        for _f in _rw.glob("*"):
+            _f.unlink()
+        for _v, _h in docs.items():
+            _body = "# Pre-registration v%d - t" % _h + NL + NL
+            if _v == retiring:
+                _body += "### RETIRES" + NL + NL + _F + NL + "x.py" + NL + _F + NL
+            (_rw / _N[_v]).write_text(_body, encoding="utf-8")
+
+    def _found(*vs):
+        return [(_v, _N[_v], []) for _v in vs]
+
+    try:
+        _CC.HERE = _rw
+        _tree({1: 1, 2: 2, 3: 3}, 3)
+        out.append(("a retirement removing nothing, every lower version present, is refused",
+                    _refused(lambda: _CC.compose(_found(1, 2, 3))), True))
+        out.append(("... and is not recorded as unchecked", "x.py" in _CC.UNCHECKED_RETIREMENTS,
+                    False))
+        out.append(("... refused when a lower version is in the FOLDER but not in the anchored list",
+                    _refused(lambda: _CC.compose(_found(1, 3))), True))
+        _tree({1: 1, 3: 3}, 3)
+        out.append(("... with a lower version ABSENT it is recorded, not refused",
+                    _refused(lambda: _CC.compose(_found(1, 3))), False))
+        out.append(("... naming the retiring document and the absent version",
+                    _CC.UNCHECKED_RETIREMENTS.get("x.py"), (_N[3], [2])))
+        _tree({1: 1, 2: 7, 3: 3}, 3)
+        out.append(("... a file NAMED v2 whose heading says v7 does not stand in for v2",
+                    _recorded(_found(1, 3)), (_N[3], [2])))
+        _tree({1: 1, 2: 2, 4: 4}, 2)
+        out.append(("... a version ABOVE the retiring one being absent does not count",
+                    _recorded(_found(1, 2, 4)), "refused"))
+    finally:
+        _CC.HERE = _save_here
+        _CC.UNCHECKED_RETIREMENTS.clear()
+        shutil.rmtree(_rw, ignore_errors=True)
+
+    # ... and through the whole check, on a copy of the SOURCE tree: delete v8 and v9. Before v30
+    # compose() refused on the retirement; the tree is not the declared distribution, so main() must
+    # still refuse, and for that reason.
+    _cw = pathlib.Path(tempfile.mkdtemp(prefix="rt2-"))
+    try:
+        _cr = _cw / "r"
+        shutil.copytree(HERE, _cr, ignore=IGNORE)
+        for _n in ("PRE-REGISTRATION-v8-CONFIRMATORY.md", "PRE-REGISTRATION-v9-CONFIRMATORY.md"):
+            (_cr / _n).unlink()
+        _rc, _o = run(_cr, "check_commitments.py")
+        out.append(("v8 and v9 deleted from the SOURCE tree: the v10 retirement is still refused",
+                    (_rc != 0, "is not the distribution" in _o), (True, True)))
+    finally:
+        shutil.rmtree(_cw, ignore_errors=True)
+
     # --- presents_table(): "is this a table" must not be inferred from a digest COUNT.
     # A real three-row table in pipe layout: 3 raw digests escaped the >= MIN_EXPECTED rule and
     # the document was SILENTLY SKIPPED, which is the hole the NO-TABLE rule exists to close.
@@ -2315,7 +2390,12 @@ def main():
     # contain it" is a rule. If `measure_hardware.py` IS in scope and its fixtures are gone, that
     # is still a failure.
     _text, _sub = _subset_source()
-    _mh_in_scope = (not _sub) or ("measure_hardware.py" in _sub)
+    # ⛔ v30: v30 is the first version to declare a subset, and it leaves measure_hardware.py out.
+    #   Read from the declaration alone, that made missing fixtures "out of scope" in the SOURCE
+    #   tree too, and on a clone without the untracked run fixtures the hardware attacks would drop
+    #   out unreported. The instrument being here puts it in scope, whatever the declaration says.
+    _mh_in_scope = ((not _sub) or ("measure_hardware.py" in _sub)
+                    or (HERE / "measure_hardware.py").exists())
     _fixtures = [HERE / "runs" / n / "run.json" for n in ("tpc-thr-1", "amd-thr-1")]
     if not all(f.exists() for f in _fixtures):
         if _mh_in_scope:

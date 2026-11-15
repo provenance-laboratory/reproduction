@@ -1,0 +1,5 @@
+{
+  "_what": "written as the last act of a build that returned 0. Its ABSENCE means this directory was not finished by a run -- it does not mean the contents are wrong, only that nothing vouches for them. sha256sums_sha256 binds this marker to the manifest of the very bytes that build produced; verify_package.py recomputes it.",
+  "completed_utc": "2026-11-15T09:31:25Z",
+  "sha256sums_sha256": "9e282df09637b920ee607acafb6ffc7af64724b213b13d5194f8b7fcee759bda"
+}
